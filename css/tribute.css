@@ -1,0 +1,69 @@
+.memory-clock {
+  max-width: var(--max);
+  margin: 40px auto clamp(90px, 14vw, 180px);
+  padding: clamp(55px, 8vw, 100px) 28px;
+  text-align: center;
+  border-block: 1px solid var(--line);
+  background: linear-gradient(90deg, transparent, rgba(146, 170, 194, .06), transparent);
+}
+
+.memory-clock h2 {
+  margin: .25em 0;
+  font: 400 clamp(2rem, 4vw, 3.8rem)/1.15 Georgia, serif;
+}
+
+.clock-value {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.clock-value strong {
+  color: #fff;
+  font: 400 clamp(5rem, 12vw, 11rem)/1 Georgia, serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-value span {
+  max-width: 230px;
+  text-align: left;
+  color: var(--silver);
+  font-size: 1.1rem;
+}
+
+.memory-clock > p:last-child { color: var(--muted); }
+
+.network-tribute {
+  max-width: var(--max);
+  margin: clamp(100px, 16vw, 210px) auto;
+  padding: 0 28px;
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  gap: clamp(40px, 7vw, 100px);
+  align-items: center;
+}
+
+.network-copy h2 {
+  margin: .3em 0 .55em;
+  font: 400 clamp(2.4rem, 5vw, 5rem)/1.05 Georgia, serif;
+}
+
+.network-copy > p:not(.eyebrow) { color: var(--silver); font-size: 1.05rem; }
+.cat-protocol { margin-top: 38px; border-top: 1px solid var(--line); }
+.cat-protocol div { display: grid; grid-template-columns: 120px 1fr; gap: 20px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.cat-protocol dt { color: var(--accent); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.cat-protocol dd { margin: 0; color: var(--muted); }
+.network-photo { margin: 0; }
+.network-photo img { display: block; width: 100%; height: auto; }
+.gallery .photo:nth-child(odd):nth-child(n+5) { grid-column: 2 / span 5; margin-top: 0; }
+.gallery .photo:nth-child(even):nth-child(n+6) { grid-column: 8 / span 5; margin-top: 70px; }
+
+@media (max-width: 760px) {
+  .network-tribute { grid-template-columns: 1fr; padding: 0 18px; }
+  .clock-value { display: block; }
+  .clock-value span { display: block; max-width: none; text-align: center; }
+  .cat-protocol div { grid-template-columns: 95px 1fr; }
+  .gallery .photo:nth-child(n) { grid-column: auto; margin: 0 0 50px; }
+}

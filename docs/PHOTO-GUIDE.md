@@ -1,0 +1,35 @@
+# Guía de fotografías
+
+Las fotografías están separadas en dos grupos:
+
+- `assets/images/original/`: copias intactas de los archivos recibidos. Se conservan como archivo personal y no se usan directamente en el sitio.
+- `assets/images/optimized/`: derivados públicos redimensionados y sin metadatos heredados. Incluyen versiones completas y miniaturas.
+
+## Selección pública propuesta
+
+1. `blue-retrato`: Blue descansando sobre su cama. Imagen principal.
+2. `blue-pequeno`: Blue cuando era pequeño, junto a un computador.
+3. `blue-descansando`: Blue estirado sobre su cama.
+4. `blue-compania`: Blue dormido junto a Daniel.
+5. `blue-noc-pc`: Blue junto al computador y el portátil; imagen principal del homenaje de redes.
+6. `blue-monitoreo`: Blue frente a una pantalla de monitoreo.
+7. `blue-musica`: Blue junto a una guitarra.
+8. `blue-refugio`: Blue entre almohadas.
+9. `blue-en-la-cama`: Blue recostado en la cama.
+10. `blue-cojin-mirada`: Blue atento sobre su cojín.
+11. `blue-cojin-descanso`: Blue descansando sobre su cojín.
+12. `blue-patas-arriba`: Blue durmiendo con confianza.
+13. `blue-cama-luz`: Blue mirando hacia la luz.
+14. `blue-sillon`: Blue sobre el sillón azul.
+
+No se inventaron fechas. La interfaz muestra “Fecha no disponible”.
+
+## Imágenes apartadas
+
+- Dos composiciones generadas fueron excluidas porque alteran o recrean la apariencia de Blue.
+- Dos fotografías con certificados, libros y una pantalla fueron excluidas por posible exposición de información personal.
+- Un retrato de Daniel sin Blue fue excluido porque el álbum está centrado en Blue.
+
+La fotografía de monitoreo muestra una gráfica en pantalla, pero no se distinguen credenciales, direcciones ni datos personales en la copia suministrada. Aun así, debe conservarse como elemento de revisión antes de publicar.
+
+Antes de incorporar una fotografía nueva, revisar documentos, pantallas, direcciones, identificadores y metadatos de ubicación visibles.
