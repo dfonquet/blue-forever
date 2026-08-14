@@ -21,13 +21,15 @@ Las fotografías están separadas en dos grupos:
 12. `blue-patas-arriba`: Blue durmiendo con confianza.
 13. `blue-cama-luz`: Blue mirando hacia la luz.
 14. `blue-sillon`: Blue sobre el sillón azul.
+15. `blue-certificaciones`: retrato cercano de Blue junto a las certificaciones; copia pública recortada para reducir información visible.
+16. `blue-libros-redes`: Blue junto a los libros de redes; copia pública recortada para retirar la pantalla del portátil.
 
 No se inventaron fechas. La interfaz muestra “Fecha no disponible”.
 
 ## Imágenes apartadas
 
 - Dos composiciones generadas fueron excluidas porque alteran o recrean la apariencia de Blue.
-- Dos fotografías con certificados, libros y una pantalla fueron excluidas por posible exposición de información personal.
+- Las fotografías con certificados, libros y una pantalla se publican únicamente mediante recortes revisados. La pantalla del portátil queda fuera de la copia pública y los originales permanecen excluidos.
 - Un retrato de Daniel sin Blue fue excluido porque el álbum está centrado en Blue.
 
 La fotografía de monitoreo muestra una gráfica en pantalla, pero no se distinguen credenciales, direcciones ni datos personales en la copia suministrada. Aun así, debe conservarse como elemento de revisión antes de publicar.
