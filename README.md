@@ -48,7 +48,7 @@ This repository is not merely a collection of files. It is a home for his memory
 
 ## The Time Since We Said Goodbye
 
-The memorial website includes a counter showing how many days have passed since **March 15, 2026**.
+The memorial website includes an English counter showing the complete months, remaining days, and total days that have passed since **March 15, 2026**.
 
 The counter is not intended to measure grief.
 
