@@ -3,193 +3,131 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Un memorial para Blue, mi parcero del alma y compañero durante once años.">
-  <meta name="theme-color" content="#07111f">
-  <title>Blue — Mi parcero del alma</title>
+  <meta name="description" content="Un álbum para Blue, mi parcero del alma. Once años conmigo.">
+  <meta name="theme-color" content="#071523">
+  <title>Blue, mi parcero del alma</title>
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/tribute.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
-  <div class="network-backdrop" aria-hidden="true">
-    <svg viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid slice">
-      <g class="network-links">
-        <path d="M-40 190 L180 90 L390 230 L640 100 L865 260 L1115 105 L1480 235" />
-        <path d="M40 570 L250 405 L470 545 L720 370 L960 520 L1190 355 L1470 500" />
-        <path d="M-20 850 L205 720 L445 875 L690 680 L920 825 L1170 650 L1480 790" />
-        <path d="M180 90 L250 405 M390 230 L470 545 M640 100 L720 370 M865 260 L960 520 M1115 105 L1190 355 M205 720 L250 405 M445 875 L470 545 M690 680 L720 370 M920 825 L960 520 M1170 650 L1190 355" />
-      </g>
-      <path class="network-route" d="M-40 190 L180 90 L390 230 L470 545 L720 370 L960 520 L1190 355 L1470 500" />
-      <g class="network-nodes">
-        <circle cx="180" cy="90" r="5"/><circle cx="390" cy="230" r="4"/><circle cx="640" cy="100" r="6"/><circle cx="865" cy="260" r="4"/><circle cx="1115" cy="105" r="5"/>
-        <circle cx="250" cy="405" r="5"/><circle cx="470" cy="545" r="6"/><circle cx="720" cy="370" r="5"/><circle cx="960" cy="520" r="6"/><circle cx="1190" cy="355" r="5"/>
-        <circle cx="205" cy="720" r="4"/><circle cx="445" cy="875" r="5"/><circle cx="690" cy="680" r="6"/><circle cx="920" cy="825" r="4"/><circle cx="1170" cy="650" r="6"/>
-      </g>
-    </svg>
-  </div>
-  <a class="skip-link" href="#contenido">Ir al contenido</a>
-  <header class="site-header" aria-label="Navegación principal">
-    <a class="wordmark" href="#inicio" aria-label="Blue, volver al inicio">Blue <span>∞</span></a>
-    <nav>
-      <a href="#historia">Su historia</a>
-      <a href="#galeria">Fotografías</a>
-      <a href="#despedida">Despedida</a>
+  <a class="saltar" href="#carta">Ir a la carta</a>
+  <div class="fondo" aria-hidden="true"><canvas></canvas></div>
+  <div class="barra"><div>
+    <a class="marca" href="#inicio" aria-label="Blue, volver al inicio">blue<span>.</span></a>
+    <nav aria-label="Secciones">
+      <a href="#carta">Carta</a>
+      <a href="#fotos">Fotos</a>
+      <a href="#adios">Despedida</a>
     </nav>
-  </header>
+  </div></div>
+  <main>
+    <header class="collage" id="inicio" style="--alto-m:206;--alto-d:64">
+      <h1 class="nombre pieza" style="--mx:4;--my:2;--mw:92;--dx:2;--dy:4;--dw:44">Blue</h1>
+      <p class="parcero pieza" style="--mx:5;--my:33;--mw:90;--dx:3;--dy:23;--dw:38">Mi parcero del alma</p>
+      <p class="entrada pieza" style="--mx:5;--my:44;--mw:88;--dx:3;--dy:29;--dw:33">Once años de compañía, ternura y una presencia que hizo de cada lugar un hogar.</p>
+      <figure class="foto pieza cinta" style="--mx:8;--my:72;--mw:84;--dx:45;--dy:3;--dw:38;--giro:1.5deg;--z:3">
+        <button type="button" data-foto="assets/images/album/retrato.jpg" aria-label="Ampliar foto: Blue, gris y de patas blancas, recostado con las patas estiradas"><img src="assets/images/album/retrato-p.jpg" srcset="assets/images/album/retrato-p.jpg 649w, assets/images/album/retrato.jpg 1153w" sizes="(min-width:800px) 40vw, 84vw" width="649" height="720" alt="Blue, gris y de patas blancas, recostado con las patas estiradas" fetchpriority="high"></button>
+      </figure>
+      <figure class="foto pieza" style="--mx:3;--my:158;--mw:46;--dx:26;--dy:38;--dw:22;--giro:-4deg;--z:4">
+        <button type="button" data-foto="assets/images/album/sillon.jpg" aria-label="Ampliar foto: Blue echado sobre un sillón azul"><img src="assets/images/album/sillon-p.jpg" srcset="assets/images/album/sillon-p.jpg 690w, assets/images/album/sillon.jpg 700w" sizes="(min-width:800px) 24vw, 46vw" width="690" height="720" alt="Blue echado sobre un sillón azul" fetchpriority="high"></button>
+        <figcaption>El trono azul</figcaption>
+      </figure>
+      <figure class="foto pieza" style="--mx:51;--my:161;--mw:46;--dx:76;--dy:35;--dw:22;--giro:4deg;--z:5">
+        <button type="button" data-foto="assets/images/album/pequeno.jpg" aria-label="Ampliar foto: Blue de pequeño, de pie junto a un computador"><img src="assets/images/album/pequeno-p.jpg" srcset="assets/images/album/pequeno-p.jpg 720w, assets/images/album/pequeno.jpg 985w" sizes="(min-width:800px) 23vw, 46vw" width="720" height="607" alt="Blue de pequeño, de pie junto a un computador" fetchpriority="high"></button>
+        <figcaption>De chiquito</figcaption>
+      </figure>
+    </header>
 
-  <main id="contenido">
-    <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <div class="hero-image">
-        <img src="assets/images/optimized/blue-retrato.jpg" width="1153" height="2048" alt="Blue, un gato gris con pecho y patas blancas, descansando con las patas extendidas" fetchpriority="high">
+    <section class="carta-zona" id="carta" aria-labelledby="t-carta">
+      <div class="carta">
+        <h2 id="t-carta">Nunca fuiste <span>“solo una mascota”</span></h2>
+        <p>Blue, estuviste conmigo once años. Para muchos eras una mascota. Para mí fuiste familia, compañía y amor verdadero.</p>
+        <p>Estuviste en mis momentos más difíciles, y también mientras yo crecía, estudiaba y cambiaba. Eras silencioso, pero siempre estabas cerca. Nunca me dejaste sentir solo.</p>
+        <p>Intenté darte la mejor vida que pude: amor, comida, juguetes, cuidado, compañía. Tú me diste algo que no sé cómo medir.</p>
+        <p>Gracias por quedarte a mi lado.</p>
+        <p class="firma">Daniel</p>
       </div>
-      <div class="hero-copy">
-        <p class="eyebrow">En memoria de un amor verdadero</p>
-        <h1 id="hero-title">Blue <span>— Mi parcero del alma</span></h1>
-        <p class="memorial-date">Forever in my heart — March 15, 2026</p>
-        <p class="lead">Once años de compañía, ternura y una presencia que hizo de cada lugar un hogar.</p>
-        <a class="quiet-link" href="#historia">Recordar a Blue <span aria-hidden="true">↓</span></a>
-      </div>
-    </section>
-
-    <section class="memory-clock" aria-labelledby="clock-title">
-      <p class="eyebrow">Since the day you crossed the rainbow bridge</p>
-      <h2 id="clock-title">March 15, 2026</h2>
-      <div class="clock-grid" aria-live="polite" aria-atomic="true">
-        <div class="clock-unit">
-          <strong id="months-since">—</strong>
-          <span>months</span>
-        </div>
-        <span class="clock-divider" aria-hidden="true">:</span>
-        <div class="clock-unit">
-          <strong id="remaining-days">—</strong>
-          <span>days</span>
-        </div>
-      </div>
-      <p class="total-time"><span id="days-since">—</span> days of carrying your memory with me.</p>
-      <p class="clock-message">Time keeps moving. Your place in my heart remains unchanged.</p>
-    </section>
-
-    <section class="prose-section" id="historia" aria-labelledby="historia-title">
-      <p class="section-number" aria-hidden="true">01</p>
-      <div>
-        <p class="eyebrow">Su historia</p>
-        <h2 id="historia-title">Nunca fue “solo una mascota”</h2>
-        <p>Blue, mi parcero de cuatro patas, estuvo conmigo durante once años. Para muchos pudo ser una mascota, pero para mí fue familia, compañía y amor verdadero. Estuvo a mi lado en mis momentos más difíciles y también mientras crecía como persona y profesional. Nunca me dejó sentir solo.</p>
-        <p>Compartió conmigo los días comunes y los días que exigían más de mí. Su forma de estar —silenciosa, cercana y constante— fue un refugio. Mientras yo cambiaba, aprendía y avanzaba, Blue permanecía a mi lado.</p>
-      </div>
-    </section>
-
-    <section class="meaning" aria-labelledby="meaning-title">
-      <div class="meaning-card">
-        <p class="eyebrow">Lo que significó para mí</p>
-        <h2 id="meaning-title">Familia. Amigo. Compañero.</h2>
-        <p>Siempre intenté darle la mejor vida que pude: amor, alimento, cuidado, juguetes, protección y compañía. Él me devolvió algo imposible de medir: la certeza de que nunca estaba solo.</p>
-      </div>
-      <blockquote>
-        <p>“Dondequiera que estés, mi amor del alma, algún día nos volveremos a encontrar.”</p>
-      </blockquote>
-    </section>
-
-    <section class="network-tribute" aria-labelledby="network-title">
-      <div class="network-copy">
-        <p class="eyebrow">El arquitecto silencioso de mis redes</p>
-        <h2 id="network-title">Mientras yo conectaba el mundo, Blue mantenía conectado mi corazón.</h2>
-        <p>Blue estuvo cerca de computadores, pantallas, laboratorios y largas horas de estudio. No conocía BGP, MPLS ni Segment Routing, pero entendía lo más importante: cuándo quedarse, cuándo hacer compañía y cómo recordarme que ningún camino se construye completamente solo.</p>
-        <p>Fue testigo silencioso de mi formación como arquitecto de redes. Cada certificación, cada práctica y cada reto profesional compartieron espacio con sus siestas, sus miradas y sus patas sobre el escritorio.</p>
-        <dl class="cat-protocol">
-          <div><dt>BLUE-01</dt><dd>Compañía siempre disponible</dd></div>
-          <div><dt>PAW-11</dt><dd>Once años sin perder la conexión</dd></div>
-          <div><dt>HEART ∞</dt><dd>Ruta permanente hacia casa</dd></div>
-        </dl>
-      </div>
-      <figure class="network-photo">
-        <button class="photo-button" type="button" data-full="assets/images/optimized/blue-noc-pc.jpg" data-alt="Blue descansando junto a un computador de escritorio iluminado y un portátil">
-          <img src="assets/images/optimized/blue-noc-pc-thumb.jpg" alt="Blue descansando junto a un computador de escritorio iluminado y un portátil" width="760" height="760" loading="lazy">
-        </button>
-        <figcaption><strong>El guardián del laboratorio</strong><span>Fecha no disponible</span></figcaption>
+      <figure class="foto cinta" style="--giro:3deg;--z:4">
+        <button type="button" data-foto="assets/images/album/compania.jpg" aria-label="Ampliar foto: Blue dormido contra la frente de Daniel, en blanco y negro"><img src="assets/images/album/compania-p.jpg" width="565" height="535" alt="Blue dormido contra la frente de Daniel, en blanco y negro" loading="lazy"></button>
+        <figcaption>Siempre cerca</figcaption>
       </figure>
     </section>
 
-    <section class="gallery-section" id="galeria" aria-labelledby="galeria-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Álbum</p>
-          <h2 id="galeria-title">Una vida compartida</h2>
-        </div>
-        <p>Fotografías reales de Blue, conservadas con su proporción natural. Selecciona una imagen para verla completa.</p>
-      </div>
-      <div class="gallery">
-        <figure class="photo photo-featured">
-          <button class="photo-button" type="button" data-full="assets/images/optimized/blue-retrato.jpg" data-alt="Blue descansando con las patas blancas extendidas sobre su cama">
-            <img src="assets/images/optimized/blue-retrato-thumb.jpg" width="649" height="1152" alt="Blue descansando con las patas blancas extendidas sobre su cama" loading="lazy">
-          </button>
-          <figcaption><strong>Blue</strong><span>Fecha no disponible</span></figcaption>
-        </figure>
-        <figure class="photo">
-          <button class="photo-button" type="button" data-full="assets/images/optimized/blue-pequeno.jpg" data-alt="Blue cuando era pequeño, de pie junto a un computador">
-            <img src="assets/images/optimized/blue-pequeno-thumb.jpg" width="960" height="717" alt="Blue cuando era pequeño, de pie junto a un computador" loading="lazy">
-          </button>
-          <figcaption><strong>Desde el comienzo</strong><span>Fecha no disponible</span></figcaption>
-        </figure>
-        <figure class="photo">
-          <button class="photo-button" type="button" data-full="assets/images/optimized/blue-descansando.jpg" data-alt="Blue estirado y descansando sobre su cama">
-            <img src="assets/images/optimized/blue-descansando-thumb.jpg" width="649" height="1152" alt="Blue estirado y descansando sobre su cama" loading="lazy">
-          </button>
-          <figcaption><strong>En casa</strong><span>Fecha no disponible</span></figcaption>
-        </figure>
-        <figure class="photo photo-wide">
-          <button class="photo-button" type="button" data-full="assets/images/optimized/blue-compania.jpg" data-alt="Blue dormido junto al rostro de Daniel en una fotografía en blanco y negro">
-            <img src="assets/images/optimized/blue-compania-thumb.jpg" width="565" height="725" alt="Blue dormido junto al rostro de Daniel en una fotografía en blanco y negro" loading="lazy">
-          </button>
-          <figcaption><strong>Siempre cerca</strong><span>Fecha no disponible</span></figcaption>
-        </figure>
-        <figure class="photo"><button class="photo-button" type="button" data-full="assets/images/optimized/blue-monitoreo.jpg" data-alt="Blue descansando en el escritorio frente a una pantalla con gráficas de monitoreo"><img src="assets/images/optimized/blue-monitoreo-thumb.jpg" alt="Blue descansando en el escritorio frente a una pantalla con gráficas de monitoreo" width="760" height="570" loading="lazy"></button><figcaption><strong>Supervisor de la red</strong><span>Fecha no disponible</span></figcaption></figure>
-        <figure class="photo"><button class="photo-button" type="button" data-full="assets/images/optimized/blue-certificaciones.jpg" data-alt="Retrato cercano de Blue descansando frente a las certificaciones de Daniel"><img src="assets/images/optimized/blue-certificaciones-thumb.jpg" alt="Retrato cercano de Blue descansando frente a las certificaciones de Daniel" width="562" height="720" loading="lazy"></button><figcaption><strong>Testigo de cada logro</strong><span>Fecha no disponible</span></figcaption></figure>
-        <figure class="photo"><button class="photo-button" type="button" data-full="assets/images/optimized/blue-libros-redes.jpg" data-alt="Blue descansando junto a libros de redes y certificaciones profesionales"><img src="assets/images/optimized/blue-libros-redes-thumb.jpg" alt="Blue descansando junto a libros de redes y certificaciones profesionales" width="622" height="720" loading="lazy"></button><figcaption><strong>Entre libros y sueños</strong><span>Fecha no disponible</span></figcaption></figure>
-        <figure class="photo"><button class="photo-button" type="button" data-full="assets/images/optimized/blue-musica.jpg" data-alt="Blue sentado cerca de una guitarra eléctrica y su rascador"><img src="assets/images/optimized/blue-musica-thumb.jpg" alt="Blue sentado cerca de una guitarra eléctrica y su rascador" width="760" height="760" loading="lazy"></button><figcaption><strong>Entre música y hogar</strong><span>Fecha no disponible</span></figcaption></figure>
-        <figure class="photo"><button class="photo-button" type="button" data-full="assets/images/optimized/blue-refugio.jpg" data-alt="Blue asomándose desde un rincón cómodo entre almohadas"><img src="assets/images/optimized/blue-refugio-thumb.jpg" alt="Blue asomándose desde un rincón cómodo entre almohadas" width="574" height="760" loading="lazy"></button><figcaption><strong>Su pequeño refugio</strong><span>Fecha no disponible</span></figcaption></figure>
-        <figure class="photo"><button class="photo-button" type="button" data-full="assets/images/optimized/blue-en-la-cama.jpg" data-alt="Blue recostado sobre la cama mirando hacia un lado"><img src="assets/images/optimized/blue-en-la-cama-thumb.jpg" alt="Blue recostado sobre la cama mirando hacia un lado" width="720" height="545" loading="lazy"></button><figcaption><strong>Dueño de cada rincón</strong><span>Fecha no disponible</span></figcaption></figure>
-        <figure class="photo"><button class="photo-button" type="button" data-full="assets/images/optimized/blue-cojin-mirada.jpg" data-alt="Blue acomodado sobre un cojín negro con la mirada atenta"><img src="assets/images/optimized/blue-cojin-mirada-thumb.jpg" alt="Blue acomodado sobre un cojín negro con la mirada atenta" width="760" height="760" loading="lazy"></button><figcaption><strong>Siempre atento</strong><span>Fecha no disponible</span></figcaption></figure>
-        <figure class="photo"><button class="photo-button" type="button" data-full="assets/images/optimized/blue-cojin-descanso.jpg" data-alt="Blue apoyando la cabeza sobre su cojín negro"><img src="assets/images/optimized/blue-cojin-descanso-thumb.jpg" alt="Blue apoyando la cabeza sobre su cojín negro" width="760" height="760" loading="lazy"></button><figcaption><strong>Una pausa tranquila</strong><span>Fecha no disponible</span></figcaption></figure>
-        <figure class="photo"><button class="photo-button" type="button" data-full="assets/images/optimized/blue-patas-arriba.jpg" data-alt="Blue durmiendo boca arriba con una pata sobre el rostro"><img src="assets/images/optimized/blue-patas-arriba-thumb.jpg" alt="Blue durmiendo boca arriba con una pata sobre el rostro" width="760" height="760" loading="lazy"></button><figcaption><strong>Confianza absoluta</strong><span>Fecha no disponible</span></figcaption></figure>
-        <figure class="photo"><button class="photo-button" type="button" data-full="assets/images/optimized/blue-cama-luz.jpg" data-alt="Blue acostado sobre la cama mirando hacia la luz"><img src="assets/images/optimized/blue-cama-luz-thumb.jpg" alt="Blue acostado sobre la cama mirando hacia la luz" width="567" height="760" loading="lazy"></button><figcaption><strong>Mirando la luz</strong><span>Fecha no disponible</span></figcaption></figure>
-        <figure class="photo"><button class="photo-button" type="button" data-full="assets/images/optimized/blue-sillon.jpg" data-alt="Blue descansando sobre un sillón azul"><img src="assets/images/optimized/blue-sillon-thumb.jpg" alt="Blue descansando sobre un sillón azul" width="570" height="760" loading="lazy"></button><figcaption><strong>El trono azul</strong><span>Fecha no disponible</span></figcaption></figure>
-      </div>
+    <section class="collage" id="fotos" aria-labelledby="t-casa" style="--alto-m:470;--alto-d:121">
+      <h2 class="frase pieza" id="t-casa" style="--mx:4;--my:0;--mw:92;--dx:3;--dy:3;--dw:48">Contigo, <span>cualquier lugar era hogar</span></h2>
+      <figure class="foto pieza" style="--mx:3;--my:34;--mw:88;--dx:4;--dy:21;--dw:46;--giro:-2deg;--z:9">
+        <button type="button" data-foto="assets/images/album/en-la-cama.jpg" aria-label="Ampliar foto: Blue sobre la cama, mirando hacia un lado"><img src="assets/images/album/en-la-cama-p.jpg" width="720" height="400" alt="Blue sobre la cama, mirando hacia un lado" loading="lazy"></button>
+        <figcaption>Dueño de la cama</figcaption>
+      </figure>
+      <figure class="foto pieza cinta" style="--mx:36;--my:93;--mw:60;--dx:60;--dy:0;--dw:31;--giro:2.5deg;--z:8">
+        <button type="button" data-foto="assets/images/album/refugio.jpg" aria-label="Ampliar foto: Blue asomado entre cobijas y almohadas"><img src="assets/images/album/refugio-p.jpg" srcset="assets/images/album/refugio-p.jpg 543w, assets/images/album/refugio.jpg 720w" sizes="(min-width:800px) 31vw, 60vw" width="543" height="720" alt="Blue asomado entre cobijas y almohadas" loading="lazy"></button>
+        <figcaption>Asomado en su escondite</figcaption>
+      </figure>
+      <figure class="foto pieza" style="--mx:3;--my:176;--mw:62;--dx:7;--dy:52;--dw:30;--giro:1.5deg;--z:7">
+        <button type="button" data-foto="assets/images/album/musica.jpg" aria-label="Ampliar foto: Blue sentado en el pasillo, cerca de una guitarra eléctrica"><img src="assets/images/album/musica-p.jpg" srcset="assets/images/album/musica-p.jpg 720w, assets/images/album/musica.jpg 1400w" sizes="(min-width:800px) 30vw, 62vw" width="720" height="720" alt="Blue sentado en el pasillo, cerca de una guitarra eléctrica" loading="lazy"></button>
+        <figcaption>Junto a la guitarra</figcaption>
+      </figure>
+      <figure class="foto pieza" style="--mx:33;--my:242;--mw:64;--dx:36;--dy:48;--dw:35;--giro:-3deg;--z:6">
+        <button type="button" data-foto="assets/images/album/patas-arriba.jpg" aria-label="Ampliar foto: Blue dormido boca arriba, con una pata sobre la cara"><img src="assets/images/album/patas-arriba-p.jpg" srcset="assets/images/album/patas-arriba-p.jpg 720w, assets/images/album/patas-arriba.jpg 1400w" sizes="(min-width:800px) 35vw, 64vw" width="720" height="720" alt="Blue dormido boca arriba, con una pata sobre la cara" loading="lazy"></button>
+        <figcaption>Dormido, sin afán</figcaption>
+      </figure>
+      <figure class="foto pieza" style="--mx:3;--my:314;--mw:64;--dx:70;--dy:50;--dw:27;--giro:3deg;--z:5">
+        <button type="button" data-foto="assets/images/album/cojin-mirada.jpg" aria-label="Ampliar foto: Blue atento sobre su cojín negro"><img src="assets/images/album/cojin-mirada-p.jpg" srcset="assets/images/album/cojin-mirada-p.jpg 720w, assets/images/album/cojin-mirada.jpg 960w" sizes="(min-width:800px) 27vw, 64vw" width="720" height="563" alt="Blue atento sobre su cojín negro" loading="lazy"></button>
+        <figcaption>Primero vigilaba…</figcaption>
+      </figure>
+      <figure class="foto pieza" style="--mx:33;--my:369;--mw:64;--dx:67;--dy:76;--dw:29;--giro:-2deg;--z:4">
+        <button type="button" data-foto="assets/images/album/cojin-descanso.jpg" aria-label="Ampliar foto: Blue con la cabeza apoyada en el cojín negro"><img src="assets/images/album/cojin-descanso-p.jpg" srcset="assets/images/album/cojin-descanso-p.jpg 720w, assets/images/album/cojin-descanso.jpg 960w" sizes="(min-width:800px) 29vw, 64vw" width="720" height="563" alt="Blue con la cabeza apoyada en el cojín negro" loading="lazy"></button>
+        <figcaption>…y después se rendía</figcaption>
+      </figure>
+      <figure class="foto pieza" style="--mx:4;--my:418;--mw:60;--dx:24;--dy:86;--dw:37;--giro:1deg;--z:3">
+        <button type="button" data-foto="assets/images/album/descansando.jpg" aria-label="Ampliar foto: Blue estirado, durmiendo de espaldas a la cámara"><img src="assets/images/album/descansando-p.jpg" srcset="assets/images/album/descansando-p.jpg 720w, assets/images/album/descansando.jpg 1023w" sizes="(min-width:800px) 37vw, 60vw" width="720" height="577" alt="Blue estirado, durmiendo de espaldas a la cámara" loading="lazy"></button>
+        <figcaption>Cinco minuticos más</figcaption>
+      </figure>
     </section>
 
-    <section class="moments prose-section" aria-labelledby="moments-title">
-      <p class="section-number" aria-hidden="true">02</p>
-      <div>
-        <p class="eyebrow">Recuerdos especiales</p>
-        <h2 id="moments-title">Su compañía también vive en mis logros</h2>
-        <p>Blue estuvo presente mientras crecía personal y profesionalmente. Acompañó noches largas, estudio, frustraciones, alegrías, proyectos y sueños. Cada logro de esos años conserva también la huella de su compañía.</p>
-        <p>No hacen falta grandes acontecimientos para explicar lo que significó. Estar ahí, compartir el espacio y hacer compañía fue su manera de convertir lo cotidiano en algo valioso.</p>
-      </div>
+    <section class="collage" aria-labelledby="t-redes" style="--alto-m:404;--alto-d:92">
+      <h2 class="frase pieza" id="t-redes" style="--mx:4;--my:0;--mw:92;--dx:57;--dy:2;--dw:41">No entendías de BGP ni de MPLS. <span>Entendías cuándo quedarte.</span></h2>
+      <figure class="foto pieza" style="--mx:3;--my:58;--mw:92;--dx:2;--dy:0;--dw:51;--giro:-1.5deg;--z:9">
+        <button type="button" data-foto="assets/images/album/monitoreo.jpg" aria-label="Ampliar foto: Blue en el escritorio, frente a una pantalla con gráficas"><img src="assets/images/album/monitoreo-p.jpg" srcset="assets/images/album/monitoreo-p.jpg 720w, assets/images/album/monitoreo.jpg 1400w" sizes="(min-width:800px) 51vw, 92vw" width="720" height="540" alt="Blue en el escritorio, frente a una pantalla con gráficas" loading="lazy"></button>
+        <figcaption>Supervisor de la red</figcaption>
+      </figure>
+      <figure class="foto pieza cinta" style="--mx:42;--my:138;--mw:54;--dx:7;--dy:46;--dw:27;--giro:2deg;--z:8">
+        <button type="button" data-foto="assets/images/album/certificaciones.jpg" aria-label="Ampliar foto: Blue de frente, delante de los certificados de Daniel"><img src="assets/images/album/certificaciones-p.jpg" srcset="assets/images/album/certificaciones-p.jpg 562w, assets/images/album/certificaciones.jpg 820w" sizes="(min-width:800px) 27vw, 54vw" width="562" height="720" alt="Blue de frente, delante de los certificados de Daniel" loading="lazy"></button>
+        <figcaption>Testigo de cada logro</figcaption>
+      </figure>
+      <figure class="foto pieza" style="--mx:3;--my:216;--mw:70;--dx:31;--dy:53;--dw:31;--giro:-3deg;--z:7">
+        <button type="button" data-foto="assets/images/album/libros-redes.jpg" aria-label="Ampliar foto: Blue junto a una pila de libros de redes"><img src="assets/images/album/libros-redes-p.jpg" srcset="assets/images/album/libros-redes-p.jpg 720w, assets/images/album/libros-redes.jpg 760w" sizes="(min-width:800px) 31vw, 70vw" width="720" height="587" alt="Blue junto a una pila de libros de redes" loading="lazy"></button>
+        <figcaption>Entre libros y sueños</figcaption>
+      </figure>
+      <figure class="foto pieza" style="--mx:14;--my:284;--mw:82;--dx:60;--dy:33;--dw:37;--giro:2deg;--z:6">
+        <button type="button" data-foto="assets/images/album/noc-pc.jpg" aria-label="Ampliar foto: Blue echado junto al computador iluminado y un portátil"><img src="assets/images/album/noc-pc-p.jpg" srcset="assets/images/album/noc-pc-p.jpg 720w, assets/images/album/noc-pc.jpg 1400w" sizes="(min-width:800px) 37vw, 82vw" width="720" height="720" alt="Blue echado junto al computador iluminado y un portátil" loading="lazy"></button>
+        <figcaption>El guardián del laboratorio</figcaption>
+      </figure>
+      <p class="nota pieza" style="--mx:5;--my:384;--mw:88;--dx:65;--dy:82;--dw:32">Mientras yo conectaba el mundo, tú mantenías conectado mi corazón.</p>
     </section>
 
-    <section class="bond" aria-labelledby="bond-title">
-      <p class="eyebrow">Un vínculo de familia</p>
-      <h2 id="bond-title">El amor por un animal puede ser tan profundo como cualquier lazo familiar.</h2>
-      <p>Ellos habitan nuestras rutinas, reconocen nuestros silencios y nos acompañan en etapas enteras de la vida. El duelo por su ausencia es real porque también lo fue el amor compartido. Recordar a Blue es honrar a un miembro de mi familia.</p>
+    <section class="tiempo" aria-labelledby="t-tiempo">
+      <h2 id="t-tiempo">Te extraño desde <strong id="tiempo">el 15 de marzo de 2026</strong></h2>
+      <p>El tiempo sigue. Tu lugar en mi corazón no ha cambiado.</p>
     </section>
 
-    <section class="farewell" id="despedida" aria-labelledby="farewell-title">
-      <p class="eyebrow">Hasta que volvamos a encontrarnos</p>
-      <h2 id="farewell-title">Blue, gracias por once años de amor.</h2>
-      <p>Tu ausencia todavía duele profundamente, pero tu vida fue mucho más grande que tu partida. Quiero recordarte por la compañía, la calma y el amor que trajiste a mis días. Fuiste mi familia, mi amigo y mi parcero del alma.</p>
-      <p>Dondequiera que estés, mi amor del alma, algún día nos volveremos a encontrar.</p>
-      <span class="infinity" aria-hidden="true">∞</span>
+    <section class="despedida" id="adios" aria-labelledby="t-adios">
+      <figure class="foto" style="--giro:-1deg;--z:1">
+        <button type="button" data-foto="assets/images/album/cama-luz.jpg" aria-label="Ampliar foto: Blue sobre la cama, mirando hacia la luz"><img src="assets/images/album/cama-luz-p.jpg" srcset="assets/images/album/cama-luz-p.jpg 720w, assets/images/album/cama-luz.jpg 1400w" sizes="(min-width:900px) 860px, 94vw" width="720" height="560" alt="Blue sobre la cama, mirando hacia la luz" loading="lazy"></button>
+      </figure>
+      <p>Tu ausencia todavía duele, pero tu vida fue mucho más grande que tu partida.</p>
+      <h2 id="t-adios">Dondequiera que estés, mi amor del alma, <span>algún día nos volveremos a encontrar.</span></h2>
     </section>
   </main>
 
-  <footer>
-    <p>En memoria de Blue · Compañero durante once años · 15 de marzo de 2026</p>
-    <p>Un memorial personal de Daniel Fonquet.</p>
-  </footer>
+  <footer><p>Hecho con amor por Daniel, para Blue.</p></footer>
 
-  <dialog class="lightbox" aria-label="Fotografía ampliada">
-    <button class="lightbox-close" type="button" aria-label="Cerrar fotografía">×</button>
-    <img src="" alt="">
+  <dialog class="visor" aria-label="Foto ampliada">
+    <button class="cerrar" type="button">Cerrar</button>
+    <button class="anterior" type="button">Anterior</button>
+    <button class="siguiente" type="button">Siguiente</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
   </dialog>
 </body>
 </html>

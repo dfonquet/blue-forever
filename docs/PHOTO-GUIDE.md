@@ -1,9 +1,10 @@
 # Guía de fotografías
 
-Las fotografías están separadas en dos grupos:
+Las fotografías están separadas en tres grupos:
 
 - `assets/images/original/`: copias intactas de los archivos recibidos. Se conservan como archivo personal y no se usan directamente en el sitio.
 - `assets/images/optimized/`: derivados públicos redimensionados y sin metadatos heredados. Incluyen versiones completas y miniaturas.
+- `assets/images/album/`: las que usa la página. Son recortes de `optimized/` para quitar barras negras e iconos de pantalla; Blue no fue retocado. Las terminadas en `-p` son la versión liviana.
 
 ## Selección pública propuesta
 
@@ -24,7 +25,7 @@ Las fotografías están separadas en dos grupos:
 15. `blue-certificaciones`: retrato cercano de Blue junto a las certificaciones; copia pública recortada para reducir información visible.
 16. `blue-libros-redes`: Blue junto a los libros de redes; copia pública recortada para retirar la pantalla del portátil.
 
-No se inventaron fechas. La interfaz muestra “Fecha no disponible”.
+No se inventaron fechas ni historias. Los textos bajo las fotos solo acompañan lo que se ve en ellas.
 
 ## Imágenes apartadas
 
