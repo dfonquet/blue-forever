@@ -61,7 +61,7 @@ Daniel 🐾
 <details>
 <summary>Sobre la página y las fotos</summary>
 
-- Todas las fotos son reales. No se retocó a Blue ni se usaron imágenes generadas, y no se inventaron fechas ni historias.
+- Todas las fotos son reales. No se retocó a Blue ni se usaron imágenes generadas, y no se inventaron fechas ni historias. Los tres gatos sentados sobre el nombre son un dibujo, un saludo para él.
 - Las fotos públicas no llevan metadatos. Más detalles en [privacidad](docs/PRIVACY.md) y en la [guía de fotografías](docs/PHOTO-GUIDE.md).
 - Es HTML, CSS y JavaScript sin dependencias. Para verla en tu equipo: `python3 -m http.server` y abrir `http://localhost:8000`.
 - Los textos originales están en [`memories/`](memories/).

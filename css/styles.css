@@ -17,7 +17,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 90px; background: var(--noche); }
+html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 90px; background: var(--noche); }
 body { margin: 0; color: var(--texto); font: 400 1.0625rem/1.7 var(--sans); overflow-x: clip; }
 h1, h2, p, figure { margin: 0; }
 p { text-wrap: pretty; }
@@ -54,8 +54,9 @@ main { container-type: inline-size; max-width: 1240px; margin: 0 auto; padding: 
 .pieza { position: absolute; left: calc(var(--mx) * 1cqw); top: calc(var(--my) * 1cqw); width: calc(var(--mw) * 1cqw); }
 
 .foto { background: var(--patas); color: var(--pelo); padding: 2.4cqw 2.4cqw 0; rotate: var(--giro, 0deg); translate: 0 var(--deriva, 0px); z-index: var(--z, 1);
-  box-shadow: 0 1px 2px rgb(0 6 14 / .5), 0 14px 30px rgb(0 10 24 / .55); transition: rotate .45s cubic-bezier(.2,.8,.2,1); }
+  box-shadow: 0 1px 2px rgb(0 6 14 / .5), 0 14px 30px rgb(0 10 24 / .55); transition: rotate .7s cubic-bezier(.2,.8,.2,1), scale .7s cubic-bezier(.2,.8,.2,1), opacity .5s ease; }
 .foto:hover, .foto:focus-within { rotate: 0deg; }
+.foto.por-pegar { rotate: calc(var(--giro, 0deg) * -2.4); scale: 1.09; opacity: 0; }
 .foto button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .foto img { display: block; width: 100%; height: auto; }
 .foto figcaption { padding: 1.6cqw 0 2cqw; font: 400 6.4cqw/1 var(--mano); text-align: center; }
@@ -64,7 +65,36 @@ main { container-type: inline-size; max-width: 1240px; margin: 0 auto; padding: 
   background: rgb(122 190 240 / .55); z-index: 2; }
 
 /* ---- Portada ---- */
-.nombre { font-size: 33cqw; line-height: .8; letter-spacing: -.065em; color: #fff; }
+.nombre { font-size: 33cqw; color: #fff; }
+.nombre h1 { font-size: inherit; line-height: .8; letter-spacing: -.065em; }
+
+/* Gatos sentados en las letras. Las medidas en em siguen el tamaño del nombre. */
+.gato { position: absolute; overflow: visible; cursor: pointer; transform-origin: 50% 100%; }
+.gato-b { --piel: #7b8492; left: .1em; width: .36em; bottom: calc(100% - .045em); }
+.gato-u { --piel: #9aa9bb; left: .855em; width: .5em; bottom: calc(100% - .232em); }
+.gato-e { --piel: #55657a; left: 1.46em; width: .27em; bottom: calc(100% - .222em); }
+.piel { fill: var(--piel); stroke: var(--piel); stroke-width: 3; stroke-linejoin: round; }
+.cola { fill: none; stroke: var(--piel); stroke-width: 9; stroke-linecap: round; transform-box: fill-box; transform-origin: 0 0; animation: cola 4.5s ease-in-out infinite alternate; }
+.gato-e .cola { stroke: #46556a; transform-origin: 60% 0; }
+.bigote { fill: none; stroke: #eef3f8; stroke-width: 1; stroke-linecap: round; opacity: .7; }
+.dormido { fill: none; stroke: #2b3038; stroke-width: 2.4; stroke-linecap: round; }
+.ojo { transform-box: fill-box; transform-origin: center; animation: parpadeo 6s infinite; }
+.pupila { translate: calc(var(--mira-x, 0) * 1px) calc(var(--mira-y, 0) * 1px); transition: translate .25s ease-out; }
+.oreja { transform-box: fill-box; transform-origin: 50% 100%; animation: oreja 7s infinite; }
+.cabeza { transform-box: fill-box; transform-origin: 50% 90%; }
+.gato-u .cabeza { animation: respira 4s ease-in-out infinite; }
+.gato-e .cabeza { animation: curiosea 9s ease-in-out infinite; }
+.gato-u .cola { animation-duration: 6s; animation-delay: -2s; }
+.gato-e .cola { animation-duration: 3.4s; animation-delay: -1s; }
+.gato-u .oreja { animation-delay: -3s; }
+.gato-e .oreja { animation-delay: -5s; }
+.gato.salta { animation: salto .6s cubic-bezier(.3, .7, .4, 1); }
+@keyframes cola { from { rotate: -9deg; } to { rotate: 10deg; } }
+@keyframes parpadeo { 0%, 46%, 50%, 92%, 100% { scale: 1 1; } 48%, 95% { scale: 1 .06; } }
+@keyframes oreja { 0%, 80%, 86%, 92%, 100% { rotate: 0deg; } 83%, 89% { rotate: -11deg; } }
+@keyframes respira { 50% { translate: 0 1.5px; } }
+@keyframes curiosea { 0%, 30%, 100% { rotate: 0deg; } 38%, 58% { rotate: 11deg; } 66%, 88% { rotate: -9deg; } }
+@keyframes salto { 30% { translate: 0 -.13em; scale: .97 1.05; } 65% { translate: 0 0; scale: 1.06 .94; } }
 .parcero { color: var(--azul-claro); font-size: 6.6cqw; font-weight: 600; line-height: 1.2; letter-spacing: -.03em; }
 .entrada { color: var(--suave); }
 .frase { font-size: 9.6cqw; }
@@ -83,7 +113,17 @@ main { container-type: inline-size; max-width: 1240px; margin: 0 auto; padding: 
 /* ---- Tiempo ---- */
 .tiempo { max-width: 940px; margin: 0 auto clamp(90px, 13vw, 170px); padding: clamp(54px, 8vw, 96px) 18px; text-align: center; border-block: 1px solid var(--linea); }
 .tiempo h2 { font-size: clamp(2.3rem, 7vw, 4.75rem); }
-.tiempo strong { display: block; color: var(--azul-claro); font-weight: inherit; }
+.contador { display: flex; justify-content: center; gap: clamp(26px, 6vw, 72px); margin: clamp(18px, 3vw, 34px) 0 6px; color: var(--azul-claro); }
+.contador[hidden] { display: none; }
+.unidad { display: flex; align-items: baseline; gap: .12em; font-size: clamp(4.4rem, 13vw, 9rem); font-weight: 700; line-height: 1; letter-spacing: -.05em; }
+.unidad small { color: var(--suave); font-size: clamp(1.05rem, 2.2vw, 1.5rem); font-weight: 600; letter-spacing: -.01em; }
+.numero { display: inline-flex; font-variant-numeric: tabular-nums; }
+.rueda { display: block; letter-spacing: 0; margin-right: -.03em; height: 1.1em; overflow: hidden; mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent); }
+.rueda > span { display: block; translate: 0 calc(var(--digito, 0) * -1.1em); transition: translate 1.8s cubic-bezier(.2, .8, .15, 1); }
+.rueda i { display: block; height: 1.1em; line-height: 1.1; font-style: normal; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#dias-totales { color: var(--texto); font-weight: 500; }
+#dias-totales + p { margin-top: .3rem; }
 .tiempo p { margin-top: 1.5rem; color: var(--suave); }
 
 /* ---- Despedida ---- */
@@ -124,5 +164,5 @@ footer { border-top: 1px solid var(--linea); padding: 1.8rem 1.5rem; text-align:
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before { transition: none !important; }
+  *, *::before { transition: none !important; animation: none !important; }
 }

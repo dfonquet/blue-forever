@@ -162,14 +162,90 @@ function tiempoDesde(inicio, hoy) {
   const dias = Math.round((Date.UTC(hoy.anio, hoy.mes - 1, hoy.dia) - corte) / 86400000);
   const anios = Math.floor(meses / 12);
   meses %= 12;
-
-  const partes = [[anios, 'año', 'años'], [meses, 'mes', 'meses'], [dias, 'día', 'días']]
-    .filter(([n]) => n > 0)
-    .map(([n, uno, varios]) => `${n}\u00a0${n === 1 ? uno : varios}`);
-  const ultima = partes.pop();
-  return partes.length ? `${partes.join(', ')} y ${ultima}` : ultima;
+  return { anios, meses, dias };
 }
 
-const contador = document.querySelector('#tiempo');
-const transcurrido = tiempoDesde(PARTIDA, hoyEnColombia());
-if (contador && transcurrido) contador.textContent = `hace ${transcurrido}`;
+const UNIDADES = { anios: ['año', 'años'], meses: ['mes', 'meses'], dias: ['día', 'días'] };
+const nombreUnidad = (clave, n) => UNIDADES[clave][n === 1 ? 0 : 1];
+const contador = document.querySelector('.contador');
+const diasTotales = document.querySelector('#dias-totales');
+const unidades = new Map();
+
+// Cada cifra es una rueda del 0 al 9 que gira hasta su número
+function ponerNumero(caja, n) {
+  const cifras = String(n);
+  while (caja.children.length < cifras.length) {
+    const rueda = document.createElement('span');
+    rueda.className = 'rueda';
+    rueda.innerHTML = `<span>${[...'0123456789'].map((c) => `<i>${c}</i>`).join('')}</span>`;
+    caja.prepend(rueda);
+  }
+  while (caja.children.length > cifras.length) caja.firstElementChild.remove();
+  caja.getBoundingClientRect(); // fija la posición inicial para que la rueda nueva también gire
+  [...caja.children].forEach((rueda, i) => rueda.firstElementChild.style.setProperty('--digito', cifras[i]));
+}
+
+function actualizarContador() {
+  const hoy = hoyEnColombia();
+  const tiempo = tiempoDesde(PARTIDA, hoy);
+  Object.entries(tiempo).forEach(([clave, n]) => {
+    if (clave === 'anios' && n === 0) return;
+    if (!unidades.has(clave)) {
+      const unidad = document.createElement('div');
+      unidad.className = 'unidad';
+      unidad.innerHTML = '<span class="numero"></span><small></small>';
+      unidades.set(clave, unidad);
+      if (clave === 'anios') contador.prepend(unidad); else contador.append(unidad);
+    }
+    const unidad = unidades.get(clave);
+    ponerNumero(unidad.firstElementChild, n);
+    unidad.lastElementChild.textContent = nombreUnidad(clave, n);
+  });
+  const total = Math.round((Date.UTC(hoy.anio, hoy.mes - 1, hoy.dia)
+    - Date.UTC(PARTIDA.anio, PARTIDA.mes - 1, PARTIDA.dia)) / 86400000);
+  diasTotales.textContent = `${total.toLocaleString('es-CO')} ${nombreUnidad('dias', total)} llevándote conmigo.`;
+  const leido = Object.entries(tiempo).filter(([, n]) => n > 0).map(([clave, n]) => `${n} ${nombreUnidad(clave, n)}`);
+  document.querySelector('#tiempo').innerHTML = `hace <span class="oculto">${leido.join(', ')}</span>`;
+}
+
+contador.hidden = false;
+diasTotales.hidden = false;
+actualizarContador();
+// Arranca en cero y gira al llegar a la sección; después revisa si cambió el día
+contador.querySelectorAll('.rueda > span').forEach((rueda) => rueda.style.setProperty('--digito', 0));
+let contadorVisto = false;
+new IntersectionObserver(([entrada], observadorContador) => {
+  if (!entrada.isIntersecting) return;
+  contadorVisto = true;
+  actualizarContador();
+  observadorContador.disconnect();
+}, { threshold: .6 }).observe(contador);
+setInterval(() => { if (contadorVisto) actualizarContador(); }, 20000);
+
+// Los gatos del nombre: los ojos siguen el cursor y brincan si los tocas
+const gatos = [...document.querySelectorAll('.gato')];
+addEventListener('pointermove', (e) => gatos.forEach((gato) => {
+  const caja = gato.getBoundingClientRect();
+  const x = e.clientX - (caja.left + caja.width / 2);
+  const y = e.clientY - (caja.top + caja.height / 3);
+  const largo = Math.hypot(x, y) || 1;
+  gato.style.setProperty('--mira-x', (x / largo * 2.6).toFixed(2));
+  gato.style.setProperty('--mira-y', (y / largo * 1.6).toFixed(2));
+}), { passive: true });
+gatos.forEach((gato) => {
+  gato.addEventListener('click', () => gato.classList.add('salta'));
+  gato.addEventListener('animationend', (e) => { if (e.animationName === 'salto') gato.classList.remove('salta'); });
+});
+
+// Las fotos se van pegando en el álbum a medida que aparecen
+if (!sinMovimiento.matches) {
+  const porPegar = new IntersectionObserver((entradas) => entradas.forEach(({ target, isIntersecting }) => {
+    if (!isIntersecting) return;
+    target.classList.remove('por-pegar');
+    porPegar.unobserve(target);
+  }), { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('main > section .foto').forEach((foto) => {
+    foto.classList.add('por-pegar');
+    porPegar.observe(foto);
+  });
+}
