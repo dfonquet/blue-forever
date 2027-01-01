@@ -263,8 +263,8 @@ if (!sinMovimiento.matches) {
     target.classList.remove('por-llegar');
     porLlegar.unobserve(target);
   }), { rootMargin: '0px 0px -28% 0px' });
-  document.querySelectorAll('.siendo li').forEach((linea, i) => {
-    linea.style.transitionDelay = `${i * .18}s`;
+  document.querySelectorAll('.siendo li').forEach((linea, i) => { linea.style.transitionDelay = `${i * .18}s`; });
+  document.querySelectorAll('.siendo li, .estrofa').forEach((linea) => {
     linea.classList.add('por-llegar');
     porLlegar.observe(linea);
   });
