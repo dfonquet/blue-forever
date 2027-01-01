@@ -1,21 +1,31 @@
 # El gato que ya era inmortal
 
-Yo leía de inmortales  
-que cruzan montañas buscando el Dao.  
-Tú dormías junto a la lámpara  
-y ya lo habías encontrado.
+Nadie supo de qué montaña bajaste.  
+Llegaste sin hacer ruido,  
+como llegan los inmortales  
+que no quieren ser reconocidos.
 
-Ellos cultivan diez mil años  
-para vencer a la muerte.  
-Yo tuve once contigo  
-y no los cambio.
+Yo leía del Dao junto a la lámpara.  
+Tú cerrabas los ojos despacio,  
+como quien ya conoce el final  
+y prefiere no contarlo.
 
-Dicen que el cielo pone una prueba  
-antes de dejar subir a alguien.  
-La mía fue un quince de marzo:  
-subiste tú, me quedé yo.
+La vida va y viene, como la marea:  
+trajo un gato gris,  
+se llevó once años.  
+Solo la luna vuelve, y vuelve sola.
 
-Si el hilo del destino no se corta  
-y la rueda vuelve a girar,  
+Desde que no estás, todo pesa más:  
+la puerta, el silencio, la noche.  
+Eras tan liviano  
+y sostenías tanto.
+
+Pero a veces se mueve la niebla.  
+Pero a veces la lámpara parpadea  
+y queda un hueco tibio en la cama  
+donde nadie ha dormido.
+
+Entonces miro la luna y no pregunto.  
+Si el hilo no se corta y la rueda gira,  
 búscame en cualquier vida.  
 Dejo la lámpara encendida.
