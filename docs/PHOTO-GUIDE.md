@@ -4,7 +4,7 @@ Las fotografías están separadas en tres grupos:
 
 - `assets/images/original/`: copias intactas de los archivos recibidos. Se conservan como archivo personal y no se usan directamente en el sitio.
 - `assets/images/optimized/`: derivados públicos redimensionados y sin metadatos heredados. Incluyen versiones completas y miniaturas.
-- `assets/images/album/`: las que usa la página. Son recortes de `optimized/` para quitar barras negras e iconos de pantalla; Blue no fue retocado. Las terminadas en `-p` son la versión liviana.
+- `assets/images/album/`: las que usa la página. La mayoría son recortes de `optimized/` para quitar barras negras e iconos de pantalla; Blue no fue retocado. Las terminadas en `-p` son la versión liviana.
 
 ## Selección pública propuesta
 
@@ -26,6 +26,12 @@ Las fotografías están separadas en tres grupos:
 16. `blue-libros-redes`: Blue junto a los libros de redes; copia pública recortada para retirar la pantalla del portátil.
 
 No se inventaron fechas ni historias. Los textos bajo las fotos solo acompañan lo que se ve en ellas.
+
+## Segundo collage
+
+Quince fotos más, de 2020 y 2023, elegidas de la carpeta personal de Daniel sin repetir escenas. Solo están en `album/`, recortadas y sin metadatos: maleta, aseo, al-sol, bolita, teclado, lavamanos, libro, bolso, cocina, piso-rojo, erguido, pie, meson, ovillo y colgado.
+
+Se dejó por fuera una foto con una reunión en pantalla, porque se veían iniciales de otras personas, y dos imágenes generadas.
 
 ## Imágenes apartadas
 
