@@ -83,7 +83,7 @@ a { color: var(--azul-claro); }
   48%, 72% { opacity: 1; transform: translate(255px, 64px) scale(.85); filter: none; }
   77% { opacity: .9; transform: translate(255px, 62px) scale(.83); filter: brightness(1.5) drop-shadow(0 0 7px #ffe9a3); }
   91%, 100% { opacity: 0; transform: translate(262px, 20px) scale(.18); filter: brightness(2.2) drop-shadow(0 0 12px #ffe9a3); } }
-@keyframes v-brazo { 0%, 46% { transform: rotate(-38deg); } 50%, 56%, 62%, 68% { transform: rotate(0deg); } 53%, 59%, 65% { transform: rotate(-9deg); } 74% { transform: rotate(0deg); } 82%, 100% { transform: rotate(-38deg); } }
+@keyframes v-brazo { 0%, 46% { transform: rotate(-38deg); } 50%, 56%, 62%, 68% { transform: rotate(3deg); } 53%, 59%, 65% { transform: rotate(9deg); } 79% { transform: rotate(3deg); } 87%, 100% { transform: rotate(-38deg); } }
 @keyframes v-mirada { 0%, 75% { transform: none; } 84%, 100% { transform: rotate(20deg); } }
 @keyframes v-corazon { 0%, 52% { opacity: 0; transform: translateY(8px); } 56%, 63% { opacity: 1; transform: none; } 69%, 100% { opacity: 0; transform: translateY(-9px); } }
 @keyframes v-estrella { 0%, 86% { opacity: 0; transform: scale(.2); } 94% { opacity: 1; transform: scale(1.25); } 100% { opacity: 1; transform: none; } }
