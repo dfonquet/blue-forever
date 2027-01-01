@@ -237,6 +237,20 @@ gatos.forEach((gato) => {
   gato.addEventListener('animationend', (e) => { if (e.animationName === 'salto') gato.classList.remove('salta'); });
 });
 
+// Su vida en la barra: se ve una vez al entrar y se repite al tocarla
+const vida = document.querySelector('.vida');
+function contarVida() {
+  vida.classList.remove('corre');
+  if (sinMovimiento.matches) return;
+  vida.getBoundingClientRect(); // reinicia la animación
+  vida.classList.add('corre');
+}
+vida.addEventListener('click', contarVida);
+contarVida();
+const marcarBajada = () => document.documentElement.classList.toggle('bajando', scrollY > 40);
+addEventListener('scroll', marcarBajada, { passive: true });
+marcarBajada();
+
 // Las fotos se van pegando en el álbum a medida que aparecen
 if (!sinMovimiento.matches) {
   const porPegar = new IntersectionObserver((entradas) => entradas.forEach(({ target, isIntersecting }) => {

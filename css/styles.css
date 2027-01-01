@@ -45,6 +45,58 @@ a { color: var(--azul-claro); }
 .barra nav a { padding: 9px 13px; border-radius: 999px; color: var(--suave); font-size: .9rem; font-weight: 600; text-decoration: none; transition: color .2s, background .2s; }
 .barra nav a:hover, .barra nav a[aria-current] { color: #fff; background: rgb(29 155 240 / .16); }
 
+/* ---- Su vida, en pequeño ----
+   Una sola línea de tiempo de 24 s. Sin la clase .corre se ve la escena quieta: los dos juntos. */
+.barra > div { position: relative; }
+.vida { position: absolute; left: 50%; top: 100%; width: min(100%, 420px); translate: -50%; padding: 6px 0 0; border: 0; background: none; cursor: pointer; transition: opacity .4s; }
+.vida svg { display: block; width: 100%; height: auto; overflow: visible; }
+.vida path { stroke-linecap: round; }
+.vida path:not([fill]) { fill: none; }
+.v-suelo { stroke: var(--linea); }
+.v-cola { stroke: #7b8492; stroke-width: 5; transform-box: fill-box; transform-origin: 100% 100%; animation: cola 1.6s ease-in-out infinite alternate; }
+.v-pata { stroke: #7b8492; stroke-width: 5.5; transform-origin: var(--c) 30px; }
+.v-lejos { stroke: #626b79; }
+.vida .v-media { stroke: #f6f8fa; stroke-width: 5; }
+.v-camina { opacity: 0; }
+.v-sienta { transform: translate(255px, 64px) scale(.85); transform-origin: 0 0; }
+.v-cabeza { transform-origin: 52px 20px; }
+.v-brazo { transform-origin: 328px 31px; }
+.v-cabeza-persona { transform-origin: 329px 22px; }
+.vida path.v-corazon { fill: #ef7d95; opacity: 0; }
+.vida path.v-estrella { fill: #ffe9a3; opacity: 0; transform-origin: 268px 13px; filter: drop-shadow(0 0 5px #ffe9a3); }
+.corre .v-camina { transform-origin: 0 0; animation: v-camina 24s linear both; }
+.corre .v-cabeza { animation: v-cabeza 24s linear both; }
+.corre .v-pata { animation: v-paso .46s ease-in-out infinite alternate; }
+.corre .v-alterna { animation-direction: alternate-reverse; }
+.corre .v-persona { animation: v-persona 24s ease-out both; }
+.corre .v-sienta { animation: v-sienta 24s ease-in-out both; }
+.corre .v-brazo { animation: v-brazo 24s ease-in-out both; }
+.corre .v-cabeza-persona { animation: v-mirada 24s ease-in-out both; }
+.corre .v-corazon { animation: v-corazon 24s ease-out both; }
+.corre .v-estrella { animation: v-estrella 24s ease-out both, v-titila 3.2s 24s ease-in-out infinite alternate; }
+@keyframes v-camina { 0% { opacity: 0; transform: translate(0, 64px) scale(.32); } 2% { opacity: 1; } 16% { transform: translate(75px, 64px) scale(.34); } 46% { opacity: 1; transform: translate(246px, 64px) scale(.85); } 48%, 100% { opacity: 0; transform: translate(248px, 64px) scale(.85); } }
+@keyframes v-cabeza { 0%, 16% { transform: scale(1.4); } 46%, 100% { transform: scale(1); } }
+@keyframes v-paso { from { transform: rotate(-20deg); } to { transform: rotate(20deg); } }
+@keyframes v-persona { 0%, 14% { opacity: 0; transform: translateX(14px); } 24%, 100% { opacity: 1; transform: none; } }
+@keyframes v-sienta {
+  0%, 46% { opacity: 0; transform: translate(255px, 64px) scale(.85); filter: none; }
+  48%, 72% { opacity: 1; transform: translate(255px, 64px) scale(.85); filter: none; }
+  77% { opacity: .9; transform: translate(255px, 62px) scale(.83); filter: brightness(1.5) drop-shadow(0 0 7px #ffe9a3); }
+  91%, 100% { opacity: 0; transform: translate(262px, 20px) scale(.18); filter: brightness(2.2) drop-shadow(0 0 12px #ffe9a3); } }
+@keyframes v-brazo { 0%, 46% { transform: rotate(-38deg); } 50%, 56%, 62%, 68% { transform: rotate(0deg); } 53%, 59%, 65% { transform: rotate(-9deg); } 74% { transform: rotate(0deg); } 82%, 100% { transform: rotate(-38deg); } }
+@keyframes v-mirada { 0%, 75% { transform: none; } 84%, 100% { transform: rotate(20deg); } }
+@keyframes v-corazon { 0%, 52% { opacity: 0; transform: translateY(8px); } 56%, 63% { opacity: 1; transform: none; } 69%, 100% { opacity: 0; transform: translateY(-9px); } }
+@keyframes v-estrella { 0%, 86% { opacity: 0; transform: scale(.2); } 94% { opacity: 1; transform: scale(1.25); } 100% { opacity: 1; transform: none; } }
+@keyframes v-titila { to { opacity: .55; transform: scale(.8); } }
+@media (max-width: 899px) {
+  .barra + main { padding-top: 84px; }
+  .bajando .vida { opacity: 0; pointer-events: none; }
+}
+@media (min-width: 900px) {
+  .vida { left: 118px; top: auto; bottom: 0; width: 405px; translate: none; padding: 0; }
+  .v-suelo { display: none; }
+}
+
 main { container-type: inline-size; max-width: 1240px; margin: 0 auto; padding: clamp(24px, 4vw, 52px) clamp(8px, 2vw, 28px) 0; }
 
 /* ---- Collage ----
